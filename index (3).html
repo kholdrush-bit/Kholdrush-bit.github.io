@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kholdrush — Belajar Bahasa Korea</title>
+  <meta name="description" content="Landing page profesional untuk belajar Bahasa Korea ala Kholdrush: video interaktif, kurikulum, testimoni, dan CTA jelas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card:#121835;
+      --muted:#96a0c6;
+      --text:#f7f9ff;
+      --accent:#6aa6ff;      /* biru modern */
+      --accent-2:#ff6a95;    /* pink/merah modern */
+      --ring: 0 10px 30px rgba(106,166,255,.25);
+      --radius: 18px;
+      --maxw: 1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Arial, sans-serif;
+      background: radial-gradient(1000px 600px at 10% -10%, rgba(255,106,149,.18), transparent 60%),
+                  radial-gradient(900px 600px at 110% 10%, rgba(106,166,255,.16), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }/* Utility */
+.container{max-width:var(--maxw);margin:auto;padding:0 20px}
+.btn{
+  display:inline-block; border:none; cursor:pointer; text-decoration:none;
+  background:linear-gradient(135deg, var(--accent), #8ec5ff);
+  color:#001026; font-weight:700; padding:14px 22px; border-radius:999px;
+  box-shadow:var(--ring); transition:transform .15s ease, filter .2s ease;
+}
+.btn:hover{transform:translateY(-2px); filter:saturate(1.15)}
+.btn.ghost{background:rgba(255,255,255,.08); color:var(--text); box-shadow:none; border:1px solid rgba(255,255,255,.12)}
+
+/* Navbar */
+.nav{position:sticky; top:0; z-index:40; backdrop-filter:saturate(180%) blur(14px);
+     background:linear-gradient(180deg, rgba(11,16,32,.9), rgba(11,16,32,.6)); border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px}
+.brand{display:flex; gap:10px; align-items:center; font-weight:800; letter-spacing:.2px}
+.logo{width:28px;height:28px;border-radius:8px; background:conic-gradient(from 210deg at 50% 50%, var(--accent), var(--accent-2)); box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.menu{display:flex; gap:18px; align-items:center}
+.menu a{color:var(--muted); text-decoration:none; font-weight:600; font-size:.95rem}
+.menu a:hover{color:#fff}
+.nav .actions{display:flex; gap:10px; align-items:center}
+.nav-toggle{display:none}
+
+/* Hero */
+.hero{position:relative; padding:60px 0 40px}
+.hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center}
+.kicker{color:var(--accent-2); font-weight:800; letter-spacing:.8px; text-transform:uppercase; font-size:.8rem}
+.title{font-size:clamp(2rem, 5vw, 3.4rem); line-height:1.1; margin:.35em 0 .3em; font-weight:800}
+.lead{font-size:1.05rem; color:var(--muted); max-width:56ch}
+.cta{margin-top:14px; display:flex; gap:12px; flex-wrap:wrap}
+
+.hero-card{
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.12); border-radius:var(--radius);
+  padding:22px; box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.hero-card h3{margin:0 0 10px}
+.pill{display:inline-flex; align-items:center; gap:8px; font-size:.9rem; color:#dfe8ff;
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+      border-radius:999px; padding:8px 12px}
+
+/* Section headings */
+section{padding:64px 0}
+.sec-head{display:flex; align-items:end; justify-content:space-between; margin-bottom:24px}
+.sec-head h2{font-size:clamp(1.4rem, 3.2vw, 2rem); margin:0}
+.muted{color:var(--muted)}
+
+/* Feature cards */
+.grid{display:grid; gap:18px}
+.grid.cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}
+.grid.cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.1); border-radius:var(--radius); padding:22px;
+  transition:transform .18s ease, border-color .2s ease; position:relative; overflow:hidden
+}
+.card:hover{transform:translateY(-6px); border-color:rgba(255,255,255,.22)}
+.card .icon{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; margin-bottom:10px;
+            background:linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow:var(--ring)}
+
+/* Video embed */
+.video-embed{display:grid; place-items:center}
+.video-embed .frame{width:100%; max-width:360px; border-radius:16px; overflow:hidden; box-shadow:0 14px 40px rgba(0,0,0,.35)}
+
+/* Steps */
+.steps .step{display:flex; gap:14px; align-items:flex-start}
+.badge{min-width:34px; height:34px; border-radius:9px; display:grid; place-items:center; font-weight:800;
+       color:#001026; background:linear-gradient(135deg, #fff 40%, #e6f0ff); box-shadow:var(--ring)}
+
+/* Testimonials */
+.testi{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.quote{font-style:italic}
+
+/* Pricing (CTA) */
+.price-wrap{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.price .tag{font-size:.85rem; letter-spacing:.6px; color:#ffeef6; background:rgba(255,255,255,.08); padding:6px 10px; border-radius:999px; display:inline-block}
+.price h3{margin:10px 0}
+.price .amount{font-size:1.8rem; font-weight:800}
+
+/* FAQ */
+.faq .item{border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:16px}
+.faq summary{cursor:pointer; list-style:none; font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+
+/* Footer */
+footer{padding:36px 0; border-top:1px solid rgba(255,255,255,.08); color:var(--muted)}
+
+/* Responsive */
+@media (max-width: 980px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid.cols-3{grid-template-columns:1fr 1fr}
+  .testi, .price-wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 640px){
+  .menu{display:none}
+  .nav-toggle{display:inline-flex; gap:8px; align-items:center; color:#fff; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.1); padding:8px 12px; border-radius:999px}
+  .menu.open{display:flex; position:absolute; inset:64px 10px auto 10px; flex-direction:column; background:#0b1020; border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:12px}
+  .grid.cols-3, .grid.cols-2, .testi, .price-wrap{grid-template-columns:1fr}
+}
+
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container wrap">
+      <div class="brand"><div class="brand">
+  <img src="20250827_222822.png" alt="Kholdrush Logo" class="logo">
+  Kholdrush
+</div>
+</div> Kholdrush</div>
+      <div class="menu" id="menu">
+        <a href="#home">Beranda</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#kurikulum">Kurikulum</a>
+        <a href="#video">Video</a>
+        <a href="#harga">Program</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="actions">
+        <a class="btn ghost" href="#harga">Coba Gratis</a>
+        <button class="nav-toggle" id="navToggle">Menu ▾</button>
+      </div>
+    </div>
+  </nav>  <!-- HERO -->  <header class="hero container" id="home">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">Kelas Korea Interaktif</span>
+        <h1 class="title">Belajar Bahasa Korea <span style="background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">lebih cepat</span> dengan video & praktik</h1>
+        <p class="lead">Metode Kholdrush menggabungkan <strong>video pendek</strong>, <strong>latihan mikro</strong>, dan <strong>kurikulum EPS‑TOPIK</strong> yang ringkas. Cocok buat pemula sampai pejuang ujian.</p>
+        <div class="cta">
+          <a class="btn" href="#harga">Mulai Sekarang</a>
+          <a class="btn ghost" href="#video">Lihat Contoh Video</a>
+        </div>
+        <div style="margin-top:18px" class="pill">⚡ 20.000+ menit belajar ditonton</div>
+      </div>
+      <div class="hero-card">
+        <h3>Highlight Minggu Ini</h3>
+        <p class="muted">Konsonan rangkap, partikel 은/는, tips cepat huruf 받침.</p>
+        <div class="pill" style="margin-top:10px">🎯 Target: 15 menit/hari</div>
+      </div>
+    </div>
+  </header>  <!-- FEATURES -->  <section class="container" id="fitur">
+  <div class="sec-head">
+    <h2>Kenapa Kholdrush?</h2>
+    <span class="muted">Fokus hasil, bukan teori bertele‑tele</span>
+  </div>
+
+  <div class="grid cols-3">
+    <!-- Fitur 1 -->
+    <div class="card" onclick="window.location.href='#micro';">
+      <div class="icon">🧠</div>
+      <h3>Metode Mikro</h3>
+      <p class="muted">Materi dipecah jadi bite-size supaya mudah konsisten tiap hari.</p>
+      <p class="muted">Klik untuk melihat modul & latihan mikro lengkap.</p>
+    </div>
+
+    <!-- Fitur 2 -->
+    <div class="card" onclick="window.location.href='#eps';">
+      <div class="icon">🇰🇷</div>
+      <h3>Fokus EPS‑TOPIK</h3>
+      <p class="muted">Kosa kata, grammar, budaya, dan peralatan kerja sesuai kisi terbaru.</p>
+      <p class="muted">Klik untuk akses materi EPS-TOPIK lengkap.</p>
+    </div>
+
+    <!-- Fitur 3 -->
+    <div class="card" onclick="window.location.href='#tracking';">
+      <div class="icon">📈</div>
+      <h3>Tracking Progres</h3>
+      <p class="muted">Checklist harian & milestone supaya kamu lihat kemajuan nyata.</p>
+      <p class="muted">Klik untuk dashboard progres & target pribadi.</p>
+    </div>
+  </div>
+</section>  <!-- CURRICULUM / STEPS -->  <section class="container" id="kurikulum">
+    <div class="sec-head">
+      <h2> roadmap 4 Minggu </h2>
+      <span class="muted">Dari Hangeul ke kalimat kerja</span>
+    </div>
+    <div class="grid cols-2">
+      <div class="card step"><div class="badge">1</div><div>
+        <h3>Hangeul & 받침</h3>
+        <p class="muted">Huruf dasar, rangkap, pola bunyi akhir.</p>
+      </div></div>
+      <div class="card step"><div class="badge">2</div><div>
+        <h3>Frasa Harian</h3>
+        <p class="muted">Sapa, tanya, angka, tanggal, waktu.</p>
+      </div></div>
+      <div class="card step"><div class="badge">3</div><div>
+        <h3>Grammar Inti</h3>
+        <p class="muted">-아요/어요, -(으)려고, -(으)ㄹ 거예요, -거든요.</p>
+      </div></div>
+      <div class="card step"><div class="badge">4</div><div>
+        <h3>EPS‑TOPIK Drill</h3>
+        <p class="muted">Peralatan kerja, safety, budaya—mock test & review.</p>
+      </div></div>
+    </div>
+  </section>  <!-- VIDEO EMBED -->  <section class="container" id="video">
+    <div class="sec-head">
+      <h2>Contoh Video TikTok</h2>
+      <span class="muted">Ganti ID video dengan konten kamu</span>
+    </div>
+    <div class="video-embed">
+      <div class="frame">
+        <!-- GANTI data-video-id dengan ID video TikTok kamu -->
+        <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@kholdrush/video/7398236289425810731"
+          data-video-id="7398236289425810731" style="max-width: 360px; min-width: 320px;">
+          <section>
+            <a target="_blank" title="@kholdrush" href="https://www.tiktok.com/@kholdrush">@kholdrush</a>
+          </section>
+        </blockquote>
+        <script async src="https://www.tiktok.com/embed.js"></script>
+      </div>
+    </div>
+  </section>  <!-- TESTIMONIALS -->  <section class="container" id="testimoni">
+    <div class="sec-head">
+      <h2>Yang Mereka Rasakan</h2>
+      <span class="muted">Bukan janji—hasil nyata</span>
+    </div>
+    <div class="testi">
+      <div class="card"><p class="quote">“Materinya ringkas tapi nancep. 2 minggu udah bisa baca Hangeul!”</p><p class="muted">— Rina, 18th</p></div>
+      <div class="card"><p class="quote">“Latihan EPS‑TOPIK harian bikin pede pas try out.”</p><p class="muted">— Bayu, 18th</p></div>
+      <div class="card"><p class="quote">“Video pendeknya bikin betah. Nggak kerasa belajar.”</p><p class="muted">— Fajar, 21th</p></div>
+    </div>
+  </section>  <!-- PRICING / PROGRAM -->  <section class="container" id="harga">
+    <div class="sec-head">
+      <h2>Pilih Cara Mulai</h2>
+      <span class="muted">Mulai gratis—upgrade kapan saja</span>
+    </div>
+    <div class="price-wrap">
+      <div class="card price">
+        <span class="tag">Gratis</span>
+        <h3>Starter</h3>
+        <p class="amount">Rp0</p>
+        <p class="muted">Akses 10 video, 1 mini‑quiz, roadmap PDF.</p>
+        <div style="margin-top:10px"><a class="btn" href="#">Coba Sekarang</a></div>
+      </div>
+      <div class="card price" style="border:1px solid rgba(255,255,255,.25)">
+        <span class="tag">Paling Populer</span>
+        <h3>Pro</h3>
+        <p class="amount">Rp100.000/Th</p>
+        <p class="muted">Semua video, puluhan quiz, komunitas, tracker progres.</p>
+        <div style="margin-top:10px"><a class="btn" href="#">Upgrade ke Pro</a></div>
+      </div>
+      <div class="card price">
+        <span class="tag">Serius EPS‑TOPIK</span>
+        <h3>Intensive</h3>
+        <p class="amount">Mentoring</p>
+        <p class="muted">Jadwal khusus, review soal, target kelulusan.</p>
+        <div style="margin-top:10px"><a class="btn" href="#">Daftar Waiting List</a></div>
+      </div>
+    </div>
+  </section>  <!-- FAQ -->  <section class="container faq" id="faq">
+    <div class="sec-head">
+      <h2>Pertanyaan Umum</h2>
+      <span class="muted">Semua yang sering ditanya</span>
+    </div>
+    <div class="grid">
+      <details class="item">
+        <summary>Apakah cocok untuk pemula?</summary>
+        <p class="muted">Sangat cocok. Minggu 1 fokus baca tulis Hangeul dan frasa dasar.</p>
+      </details>
+      <details class="item">
+        <summary>Perlu buku tambahan?</summary>
+        <p class="muted">Tidak wajib. Materi inti ada di video & worksheet yang disediakan.</p>
+      </details>
+      <details class="item">
+        <summary>Bagaimana kalau ketinggalan?</summary>
+        <p class="muted">Kamu bisa belajar fleksibel—rekaman dan modul bisa diulang kapan saja.</p>
+      </details>
+    </div>
+  </section>  <!-- FOOTER -->  <footer>
+    <div class="container" style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap">
+      <div style=".footer-logo {
+  height: 25px;   /* kecilkan sesuai selera */
+  width: auto;
+}><<img src="20250827_222822.png" alt="Kholdrush Logo" class="footer-logo"> © 2025 Kholdrush</div>
+      <div class="muted" style="display:flex; gap:14px; align-items:center">
+        <a href="#" class="muted">TikTok</a>
+        <a href="#" class="muted">Instagram</a>
+        <a href="#" class="muted">YouTube</a>
+      </div>
+    </div>
+  </footer>  <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const menu = document.getElementById('menu');
+    navToggle && navToggle.addEventListener('click', ()=> menu.classList.toggle('open'));
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      });
+    });
+
+    // Simple scroll-reveal animation
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.animate([{opacity:0, transform:'translateY(12px)'},{opacity:1, transform:'translateY(0)'}], {duration:450, easing:'ease-out', fill:'both'}); observer.unobserve(entry.target); }
+      })
+    }, {threshold:.12});
+    document.querySelectorAll('.card, .hero-card, .frame, .step').forEach(el=>observer.observe(el));
+  </script></body>
+</html>
